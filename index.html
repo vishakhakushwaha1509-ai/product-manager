@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>Product Manager</h1>
+    <p>Add products, set quantities, and see your total update instantly.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Add a product</h2>
+      <form id="product-form" autocomplete="off" novalidate>
+        <div class="field grow">
+          <label for="name">Product name</label>
+          <input id="name" type="text" placeholder="e.g. Notebook" required />
+        </div>
+        <div class="field">
+          <label for="price">Price (₹)</label>
+          <input id="price" type="number" min="0" step="0.01" placeholder="0.00" required />
+        </div>
+        <div class="field small">
+          <label for="qty">Quantity</label>
+          <input id="qty" type="number" min="1" step="1" value="1" required />
+        </div>
+        <button type="submit" class="btn primary">Add product</button>
+      </form>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <div class="list-head">
+        <h2>Your products</h2>
+        <button id="clear-btn" class="btn ghost" type="button">Clear all</button>
+      </div>
+      <ul id="product-list" class="product-list"></ul>
+      <p id="empty" class="empty">No products yet. Add your first product above.</p>
+    </section>
+
+    <aside class="receipt" aria-live="polite">
+      <h2>Order summary</h2>
+      <ul id="receipt-lines" class="receipt-lines"></ul>
+      <dl class="totals">
+        <div><dt>Items</dt><dd id="total-items">0</dd></div>
+        <div class="grand"><dt>Total</dt><dd id="total-price">₹0.00</dd></div>
+      </dl>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
